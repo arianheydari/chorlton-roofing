@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Wide screen with a real mouse: gets the interactive brick hero. */
+@custom-variant desk (@media (min-width: 768px) and (hover: hover) and (pointer: fine));
+
 @theme inline {
   --color-ink: #0c0f11;
   --color-slate-1: #13171a;

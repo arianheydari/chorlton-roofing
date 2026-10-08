@@ -4,6 +4,7 @@ import Link from "next/link";
 import { site, reviews, whatsappHref } from "@/lib/site";
 import { services } from "@/lib/services";
 import { areas, milesFromBase } from "@/lib/areas";
+import { BrickWall } from "@/components/BrickWall";
 import { Rain } from "@/components/Rain";
 import { Reveal } from "@/components/Reveal";
 import { RoofExplorer } from "@/components/RoofExplorer";
@@ -71,44 +72,57 @@ export default function Home() {
 
 function Hero() {
   return (
-    <section className="grain relative isolate flex min-h-[100svh] items-end overflow-hidden pt-28 pb-14 md:pb-20">
+    <section className="grain relative isolate flex min-h-[100svh] items-end overflow-hidden pt-28 pb-14 text-center md:pb-20 desk:items-center desk:pb-16">
       <div className="absolute inset-0 -z-10">
-        <div className="hero-drift absolute inset-0 origin-top">
-          <HeroPicture />
+        <div className="absolute inset-0 desk:hidden">
+          <div className="hero-drift absolute inset-0 origin-top">
+            <HeroPicture />
+          </div>
+          <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/60 to-ink/30" />
+          <Rain className="absolute inset-0 h-full w-full" />
         </div>
-        <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/55 to-ink/30" />
-        <div className="absolute inset-0 bg-gradient-to-r from-ink/80 via-ink/20 to-transparent" />
-        <Rain className="absolute inset-0 h-full w-full" />
+        <div className="absolute inset-0 hidden desk:block">
+          <BrickWall className="absolute inset-0 h-full w-full" />
+          {/* Darken the wall behind the centred text, and fade it into the page at the top and bottom. */}
+          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_52%_46%_at_50%_54%,color-mix(in_oklab,var(--color-ink)_78%,transparent)_0%,color-mix(in_oklab,var(--color-ink)_45%,transparent)_55%,transparent_100%)]" />
+          <div className="pointer-events-none absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-ink/80 to-transparent" />
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-ink to-transparent" />
+        </div>
       </div>
 
-      <div className="wrap">
-        <h1 className="display text-[clamp(3.6rem,13.5vw,11rem)]">
+      <div className="wrap flex flex-col items-center">
+        <p className="eyebrow fade-in flex items-center gap-3 text-copper-hi" style={{ "--d": "60ms" }}>
+          <span className="h-px w-8 bg-copper/60" />
+          <span>
+            Chorlton &middot; <span className="hidden sm:inline">South Manchester &middot;</span> Open 24/7
+          </span>
+          <span className="h-px w-8 bg-copper/60" />
+        </p>
+        <h1 className="display mt-6 text-[clamp(3.4rem,11vw,9.5rem)] [text-shadow:0_4px_40px_rgb(0_0_0/0.45)]">
           <span className="rise">
-            <span style={{ "--d": "150ms" }}>Manchester rain</span>
+            <span style={{ "--d": "150ms" }}>Built to last.</span>
           </span>
           <span className="rise">
-            <span style={{ "--d": "280ms" }}>finds every gap.</span>
+            <span style={{ "--d": "280ms" }}>Brick by brick.</span>
           </span>
           <span className="rise">
-            <span style={{ "--d": "410ms" }} className="serif pr-2 text-[0.92em] text-copper-hi">
-              We find it first.
+            <span style={{ "--d": "410ms" }} className="serif px-2 text-[0.92em] text-copper-hi">
+              Roof by roof.
             </span>
           </span>
         </h1>
 
-        <div className="mt-10 grid gap-8 md:grid-cols-12 md:items-end">
-          <p className="fade-in max-w-xl text-lg leading-snug text-fog md:col-span-6 md:text-xl" style={{ "--d": "700ms" }}>
-            Roof repairs, leaks, flat roofs, chimneys and gutters across Chorlton and South Manchester. Local roofers, a
-            real phone that gets answered, day or night.
-          </p>
-          <div className="fade-in flex flex-col gap-3 sm:flex-row md:col-span-6 md:justify-end" style={{ "--d": "850ms" }}>
-            <a href={site.phoneHref} className="btn btn-copper !min-h-14 !px-7 !text-base">
-              <PhoneIcon /> Call {site.phone}
-            </a>
-            <Link href="/contact" className="btn btn-ghost !min-h-14 !px-7 !text-base">
-              Get a free quote <ArrowIcon />
-            </Link>
-          </div>
+        <p className="fade-in mt-8 max-w-2xl text-lg leading-snug text-fog md:text-xl" style={{ "--d": "700ms" }}>
+          Roofs, chimneys, flat roofs and gutters across Chorlton and South Manchester. Done properly by local roofers,
+          with a real phone that gets answered, day or night.
+        </p>
+        <div className="fade-in mt-10 flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row" style={{ "--d": "850ms" }}>
+          <a href={site.phoneHref} className="btn btn-copper !min-h-14 !px-7 !text-base">
+            <PhoneIcon /> Call {site.phone}
+          </a>
+          <Link href="/contact" className="btn btn-ghost !min-h-14 !px-7 !text-base backdrop-blur-sm">
+            Get a free quote <ArrowIcon />
+          </Link>
         </div>
       </div>
     </section>
@@ -125,6 +139,11 @@ function HeroPicture() {
   } = getImageProps({ ...common, src: "/images/hero-rooftops-mobile.jpg", width: 1080, height: 1920 });
   return (
     <picture>
+      {/* Brick-wall screens (the `desk` variant) hide this photo; a blank pixel stops them downloading it. */}
+      <source
+        media="(min-width: 768px) and (hover: hover) and (pointer: fine)"
+        srcSet="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+      />
       <source media="(min-width: 768px)" srcSet={desktop} />
       <source srcSet={mobile} />
       {/* eslint-disable-next-line jsx-a11y/alt-text */}
