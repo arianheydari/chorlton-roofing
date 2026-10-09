@@ -299,9 +299,9 @@ void main() {
   col += (alb * diff + spec * 1.4) * LAMP * 5. * att * max(lit, .1) * mix(.5, 1., ao);
   col *= 1. - shadow;
 
-  // Under the slates: dark felt and timber battens, seen while the roof goes on.
-  float batten = smoothstep(.5, .53, fract(p.y / G)) - smoothstep(.75, .78, fract(p.y / G));
-  vec3 bed = mix(vec3(.006, .006, .007), vec3(.016, .011, .008), batten) * (1. + att * 2.);
+  // Under the slates: plain dark felt, seen while the roof goes on. Timber
+  // battens here read as glitchy orange stripes across the hero on load.
+  vec3 bed = vec3(.006, .006, .007) * (1. + att * 2.);
   col = hole ? bed : mix(bed, col, alpha);
   col = 1. - exp(-col * 1.7);
   o = vec4(pow(col, vec3(1. / 2.2)), 1.);
