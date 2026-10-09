@@ -57,10 +57,6 @@ export function Header() {
           </nav>
 
           <div className="flex items-center gap-3">
-            <span className="hidden items-center gap-2 text-xs font-medium text-fog xl:flex">
-              <span className="pulse-dot size-2 rounded-full bg-patina text-patina" />
-              Open now · 24 hours
-            </span>
             <a href={site.phoneHref} className="btn btn-copper hidden !min-h-11 !px-5 sm:inline-flex">
               <PhoneIcon />
               {site.phone}

@@ -11,7 +11,7 @@ export function Footer() {
       <div className="wrap">
         <div className="grid gap-12 md:grid-cols-12">
           <div className="md:col-span-5">
-            <p className="eyebrow text-copper">Open 24 hours</p>
+            <p className="eyebrow text-copper">Call us</p>
             <a
               href={site.phoneHref}
               className="display mt-4 block text-[clamp(3rem,8vw,6rem)] transition-colors hover:text-copper-hi"

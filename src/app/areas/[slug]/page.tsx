@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: PageProps<"/areas/[slug]">): 
   const a = getArea((await params).slug);
   if (!a) return {};
   return {
-    title: `Roofers in ${a.name} (${a.postcodes.join(", ")}) — open 24 hours`,
+    title: `Roofers in ${a.name} (${a.postcodes.join(", ")})`,
     description: `Local roofers for ${a.name}: roof repairs, leaks, flat roofs, chimneys and gutters. ${milesFromBase(a).toFixed(1)} miles from our Chorlton base. Call 07535 306120.`,
   };
 }
@@ -63,8 +63,8 @@ function AreaContent({ slug }: { slug: string }) {
         }
         text={
           a.slug === "chorlton"
-            ? "Our home patch. Open 24 hours, a few minutes from your door."
-            : `${miles.toFixed(1)} miles from our base in Chorlton. Open 24 hours.`
+            ? "Our home patch, a few minutes from your door."
+            : `${miles.toFixed(1)} miles from our base in Chorlton.`
         }
         image={img.src}
       >

@@ -6,7 +6,7 @@ import { PhoneIcon, WhatsAppIcon } from "@/components/icons";
 
 export const metadata: Metadata = {
   title: "Get a free roofing quote",
-  description: "Tell us what is wrong with your roof in under a minute, or call 07535 306120 — open 24 hours.",
+  description: "Tell us what is wrong with your roof in under a minute, or call 07535 306120.",
 };
 
 export default function ContactPage() {
@@ -29,7 +29,7 @@ export default function ContactPage() {
           </div>
           <aside className="space-y-4 lg:col-span-4">
             <a href={site.phoneHref} className="group block rounded-3xl bg-copper p-7 text-ink">
-              <p className="eyebrow">Fastest · 24 hours</p>
+              <p className="eyebrow">Fastest</p>
               <p className="display mt-3 text-5xl">{site.phone}</p>
               <p className="mt-3 flex items-center gap-2 font-semibold">
                 <PhoneIcon /> Tap to call

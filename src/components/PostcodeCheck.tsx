@@ -42,8 +42,8 @@ export function PostcodeCheck() {
       <p className="mt-4 min-h-12 text-fog" aria-live="polite">
         {result?.ok && (
           <>
-            <span className="font-semibold text-patina">Yes — we cover {result.district}</span> ({result.place}). Call any
-            time, day or night.
+            <span className="font-semibold text-patina">Yes — we cover {result.district}</span> ({result.place}). Give us
+            a call.
           </>
         )}
         {result && !result.ok && (

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { site, reviews, whatsappHref } from "@/lib/site";
 import { services } from "@/lib/services";
 import { areas, milesFromBase } from "@/lib/areas";
-import { BrickWall } from "@/components/BrickWall";
+import { SlateRoof } from "@/components/SlateRoof";
 import { Rain } from "@/components/Rain";
 import { Reveal } from "@/components/Reveal";
 import { RoofExplorer } from "@/components/RoofExplorer";
@@ -82,8 +82,8 @@ function Hero() {
           <Rain className="absolute inset-0 h-full w-full" />
         </div>
         <div className="absolute inset-0 hidden desk:block">
-          <BrickWall className="absolute inset-0 h-full w-full" />
-          {/* Darken the wall behind the centred text, and fade it into the page at the top and bottom. */}
+          <SlateRoof className="absolute inset-0 h-full w-full" />
+          {/* Darken the roof behind the centred text, and fade it into the page at the top and bottom. */}
           <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_52%_46%_at_50%_54%,color-mix(in_oklab,var(--color-ink)_78%,transparent)_0%,color-mix(in_oklab,var(--color-ink)_45%,transparent)_55%,transparent_100%)]" />
           <div className="pointer-events-none absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-ink/80 to-transparent" />
           <div className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-ink to-transparent" />
@@ -94,7 +94,7 @@ function Hero() {
         <p className="eyebrow fade-in flex items-center gap-3 text-copper-hi" style={{ "--d": "60ms" }}>
           <span className="h-px w-8 bg-copper/60" />
           <span>
-            Chorlton &middot; <span className="hidden sm:inline">South Manchester &middot;</span> Open 24/7
+            Chorlton<span className="hidden sm:inline"> &middot; South Manchester</span>
           </span>
           <span className="h-px w-8 bg-copper/60" />
         </p>
@@ -103,7 +103,7 @@ function Hero() {
             <span style={{ "--d": "150ms" }}>Built to last.</span>
           </span>
           <span className="rise">
-            <span style={{ "--d": "280ms" }}>Brick by brick.</span>
+            <span style={{ "--d": "280ms" }}>Slate by slate.</span>
           </span>
           <span className="rise">
             <span style={{ "--d": "410ms" }} className="serif px-2 text-[0.92em] text-copper-hi">
@@ -114,7 +114,7 @@ function Hero() {
 
         <p className="fade-in mt-8 max-w-2xl text-lg leading-snug text-fog md:text-xl" style={{ "--d": "700ms" }}>
           Roofs, chimneys, flat roofs and gutters across Chorlton and South Manchester. Done properly by local roofers,
-          with a real phone that gets answered, day or night.
+          with a real phone that gets answered.
         </p>
         <div className="fade-in mt-10 flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row" style={{ "--d": "850ms" }}>
           <a href={site.phoneHref} className="btn btn-copper !min-h-14 !px-7 !text-base">
@@ -139,7 +139,7 @@ function HeroPicture() {
   } = getImageProps({ ...common, src: "/images/hero-rooftops-mobile.jpg", width: 1080, height: 1920 });
   return (
     <picture>
-      {/* Brick-wall screens (the `desk` variant) hide this photo; a blank pixel stops them downloading it. */}
+      {/* Slate-roof screens (the `desk` variant) hide this photo; a blank pixel stops them downloading it. */}
       <source
         media="(min-width: 768px) and (hover: hover) and (pointer: fine)"
         srcSet="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
@@ -154,7 +154,7 @@ function HeroPicture() {
 
 function Proof() {
   const items = [
-    { big: "24/7", small: "Open every hour, every day" },
+    { big: `${areas.length}`, small: "Areas we cover across South Manchester" },
     { big: "45 min", small: "“They came in 45 mins” — a Google review" },
     { big: "5.0★", small: `Every one of our ${site.reviewCount} Google reviews` },
     { big: "M21", small: "Based on Floyd Avenue, Chorlton" },
@@ -327,7 +327,7 @@ function FinalCta() {
       <div className="absolute inset-0 -z-10 bg-gradient-to-t from-ink via-ink/70 to-ink/40" />
       <div className="wrap text-center">
         <Reveal>
-          <p className="eyebrow text-copper-hi">Day or night</p>
+          <p className="eyebrow text-copper-hi">Emergency repairs</p>
           <h2 className="display mx-auto mt-5 max-w-5xl text-[clamp(3.4rem,10vw,9rem)]">
             Leak right now? <span className="serif text-copper-hi">Call us.</span>
           </h2>

@@ -9,7 +9,7 @@ import { ArrowIcon } from "@/components/icons";
 export const metadata: Metadata = {
   title: "Areas we cover — South Manchester & Trafford",
   description:
-    "Roofers based in Chorlton, covering Didsbury, Withington, Whalley Range, Stretford, Sale, Old Trafford, Fallowfield and more. Open 24 hours.",
+    "Roofers based in Chorlton, covering Didsbury, Withington, Whalley Range, Stretford, Sale, Old Trafford, Fallowfield and more.",
 };
 
 export default function AreasPage() {

@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Chorlton Roofing — roofers in South Manchester, open 24 hours";
+export const alt = "Chorlton Roofing — roofers in South Manchester";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -21,7 +21,7 @@ export default function OgImage() {
         }}
       >
         <div style={{ display: "flex", fontSize: 28, letterSpacing: 6, color: "#c97b42" }}>
-          CHORLTON ROOFING · OPEN 24 HOURS
+          CHORLTON ROOFING · SOUTH MANCHESTER
         </div>
         <div style={{ display: "flex", flexDirection: "column", fontSize: 104, fontWeight: 800, lineHeight: 0.95 }}>
           <span>MANCHESTER RAIN</span>

@@ -15,13 +15,13 @@ export const services: Service[] = [
   {
     slug: "emergency-roof-repairs",
     name: "Emergency roof repairs",
-    short: "Leaks, storm damage and water coming through the ceiling — day or night.",
-    line: "Water coming in? We pick up 24 hours a day.",
+    short: "Leaks, storm damage and water coming through the ceiling.",
+    line: "Water coming in? Call us first.",
     image: "/images/service-emergency.jpg",
     imageAlt: "Roofer working on a wet slate roof at night by torchlight",
     intro: [
-      "A roof leak never waits for office hours. Storms lift slates at 2am, gutters overflow on a Sunday, and a small drip turns into a stained ceiling by morning.",
-      "We answer the phone 24 hours a day. When water is coming in, we make the roof safe first — a temporary cover, a re-seated slate, a cleared outlet — then we come back and do the permanent repair properly.",
+      "A roof leak never waits for a good time. Storms lift slates overnight, gutters overflow on a Sunday, and a small drip turns into a stained ceiling by morning.",
+      "Call us as soon as you see it. When water is coming in, we make the roof safe first — a temporary cover, a re-seated slate, a cleared outlet — then we come back and do the permanent repair properly.",
     ],
     signs: [
       "Water dripping through a ceiling or light fitting",
@@ -36,7 +36,7 @@ export const services: Service[] = [
       { title: "Fix it for good", text: "We agree the permanent repair and price with you before we start." },
     ],
     faqs: [
-      { q: "Do you really come out at night?", a: "Yes. We are open 24 hours. If water is coming into your home, call us — do not wait for a form or an email." },
+      { q: "How fast can you come out?", a: "Call us and we will tell you straight away. If water is coming into your home, call — do not wait for a form or an email." },
       { q: "What should I do while I wait?", a: "Put a bucket under the drip and move electrics away. If water is near a light fitting, switch that circuit off at the fuse box. Do not go up a ladder in the wet or the dark." },
       { q: "Is a temporary repair enough?", a: "It stops the damage getting worse. We then come back in daylight to fix the cause properly." },
     ],

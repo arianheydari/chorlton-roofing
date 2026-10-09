@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* Wide screen with a real mouse: gets the interactive brick hero. */
+/* Wide screen with a real mouse: gets the interactive slate-roof hero. */
 @custom-variant desk (@media (min-width: 768px) and (hover: hover) and (pointer: fine));
 
 @theme inline {

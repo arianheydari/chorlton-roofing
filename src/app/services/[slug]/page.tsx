@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: PageProps<"/services/[slug]">
   if (!s) return {};
   return {
     title: `${s.name} in Chorlton & South Manchester`,
-    description: `${s.short} ${s.line} Open 24 hours. Call 07535 306120.`,
+    description: `${s.short} ${s.line} Call 07535 306120.`,
     openGraph: { images: [s.image] },
   };
 }

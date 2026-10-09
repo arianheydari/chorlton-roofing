@@ -112,7 +112,7 @@ export function QuoteWizard() {
             {urgency === "now" && (
               <div className="mb-8 rounded-2xl border border-copper/50 bg-copper/10 p-5">
                 <p className="font-semibold text-copper-hi">Water coming in? Don&rsquo;t wait for a form.</p>
-                <p className="mt-1 text-sm text-fog">We are open 24 hours. Call now and we will talk you through it.</p>
+                <p className="mt-1 text-sm text-fog">Call now and we will talk you through it.</p>
                 <a href={site.phoneHref} className="btn btn-copper mt-4 !min-h-11">
                   <PhoneIcon /> Call {site.phone}
                 </a>

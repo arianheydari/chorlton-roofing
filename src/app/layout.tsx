@@ -23,11 +23,11 @@ const instrument = Instrument_Serif({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "Chorlton Roofing — Roofers in Chorlton & South Manchester, open 24 hours",
+    default: "Chorlton Roofing — Roofers in Chorlton & South Manchester",
     template: "%s · Chorlton Roofing",
   },
   description:
-    "Roof repairs, leaks, flat roofs, chimneys and gutters across Chorlton, Didsbury, Stretford and South Manchester. Open 24 hours. Rated 5.0 on Google. Call 07535 306120.",
+    "Roof repairs, leaks, flat roofs, chimneys and gutters across Chorlton, Didsbury, Stretford and South Manchester. Rated 5.0 on Google. Call 07535 306120.",
   openGraph: {
     type: "website",
     locale: "en_GB",
@@ -53,12 +53,6 @@ const jsonLd = {
     addressCountry: "GB",
   },
   geo: { "@type": "GeoCoordinates", latitude: site.geo.lat, longitude: site.geo.lng },
-  openingHoursSpecification: {
-    "@type": "OpeningHoursSpecification",
-    dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-    opens: "00:00",
-    closes: "23:59",
-  },
   areaServed: areas.map((a) => ({ "@type": "Place", name: `${a.name}, Manchester` })),
   hasMap: site.mapsUrl,
 };
